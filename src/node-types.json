@@ -702,7 +702,7 @@
           "named": true
         },
         {
-          "type": "super_or_interface",
+          "type": "superclass",
           "named": true
         },
         {
@@ -1046,7 +1046,7 @@
           "named": true
         },
         {
-          "type": "super_or_interface",
+          "type": "superclass",
           "named": true
         },
         {
@@ -1175,7 +1175,7 @@
           "named": true
         },
         {
-          "type": "super_or_interface",
+          "type": "superclass",
           "named": true
         },
         {
@@ -1675,7 +1675,7 @@
           "named": true
         },
         {
-          "type": "super_or_interface",
+          "type": "superclass",
           "named": true
         },
         {
@@ -1846,6 +1846,74 @@
         "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "Bool",
+            "named": true
+          },
+          {
+            "type": "Float16",
+            "named": true
+          },
+          {
+            "type": "Float32",
+            "named": true
+          },
+          {
+            "type": "Float64",
+            "named": true
+          },
+          {
+            "type": "Int16",
+            "named": true
+          },
+          {
+            "type": "Int32",
+            "named": true
+          },
+          {
+            "type": "Int64",
+            "named": true
+          },
+          {
+            "type": "Int8",
+            "named": true
+          },
+          {
+            "type": "IntNative",
+            "named": true
+          },
+          {
+            "type": "Nothing",
+            "named": true
+          },
+          {
+            "type": "Rune",
+            "named": true
+          },
+          {
+            "type": "UInt16",
+            "named": true
+          },
+          {
+            "type": "UInt32",
+            "named": true
+          },
+          {
+            "type": "UInt64",
+            "named": true
+          },
+          {
+            "type": "UInt8",
+            "named": true
+          },
+          {
+            "type": "UIntNative",
+            "named": true
+          },
+          {
+            "type": "Unit",
+            "named": true
+          },
           {
             "type": "_expression",
             "named": true
@@ -3461,7 +3529,7 @@
           "named": true
         },
         {
-          "type": "super_or_interface",
+          "type": "superclass",
           "named": true
         },
         {
@@ -3510,7 +3578,7 @@
     }
   },
   {
-    "type": "super_or_interface",
+    "type": "superclass",
     "named": true,
     "fields": {},
     "children": {

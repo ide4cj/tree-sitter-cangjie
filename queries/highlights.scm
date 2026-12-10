@@ -24,7 +24,8 @@
 "_" @variable.parameter.builtin
 
 (var_binding_pattern) @variable
-(this_super_expression) @variable.builtin
+; `this` and `super` are hard keywords
+(this_super_expression) @keyword
 (wildcard_pattern) @variable.builtin
 
 
@@ -92,6 +93,8 @@
 ; regardless of pattern order — type positions are captured explicitly below.
 
 (class_name) @type
+; a primary constructor's name is its class's constructor, not a type use
+(primary_init (class_name) @constructor)
 (struct_name) @type
 (interface_name) @type
 (enum_name) @type
@@ -118,7 +121,7 @@
 (generic_constraint
     (identifier) @type)
 
-(super_or_interface) @type
+(superclass) @type
 (extend_type) @type
 
 (feature_id (identifier) @type)
@@ -149,8 +152,10 @@
     (Thistype)
 ] @type.builtin
 
-(enum_body enum_constant: (identifier) @constant)
-(enum_constructor) @constant
+; enum cases: a capture of their own, so a theme can color them apart from `const`;
+; cangjie.nvim resolves it to the group the server's enumMember tokens take
+(enum_body enum_constant: (identifier) @enum_member)
+(enum_constructor) @enum_member
 
 (declaration_body
     (variable_declaration

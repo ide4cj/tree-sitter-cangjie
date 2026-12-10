@@ -574,7 +574,7 @@ const M = {
       prec.left(
         seq(
           optional(seq($._super_interfaces, '&')),
-          seq(alias($._name, $.super_or_interface), optional($.type_arguments)),
+          seq(alias($._name, $.superclass), optional($.type_arguments)),
         ),
       ),
     extend_type: ($) => seq(optional($.type_parameters), $._type),
@@ -1197,7 +1197,7 @@ const M = {
       prec.dynamic(
         1,
         prec.right(
-          seq(alias('[', $.macro_attr_open), optional($._macro_body_arguments), alias(']', $.macro_attr_close)),
+          seq(alias('[', $.macro_attr_open), optional($._macro_attr_arguments), alias(']', $.macro_attr_close)),
         ),
       ),
     macro_call_body: ($) =>
@@ -1208,10 +1208,25 @@ const M = {
         ),
       ),
     _macro_body_arguments: ($) => commaSep1Trailing($._macro_body_argument),
+    _macro_attr_arguments: ($) => commaSep1Trailing($._macro_attr_argument),
 // The named-argument label is a plain identifier, exactly like call_suffix labels.
     _macro_body_argument: ($) =>
       choice(
         seq(ident($, 'identifier'), ':', field('value', $._expression)),
+        $._expression,
+      ),
+    // Decorator attribute bodies are raw token trees for cjc, so an argument's
+    // value is an expression, or a bare primitive type keyword (`focus: Int64`),
+    // which is not a value anywhere else in the language.
+    // Macro CALL bodies keep the plain expression rule: the two readings compete
+    // in nested-macro files, and loosening there reshuffles their recovery.
+    _macro_attr_argument: ($) =>
+      choice(
+        seq(
+          ident($, 'identifier'),
+          ':',
+          field('value', choice($._expression, $._hard_keyword_types)),
+        ),
         $._expression,
       ),
 

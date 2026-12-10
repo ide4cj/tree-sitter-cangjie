@@ -661,7 +661,7 @@ class D <: C {
 (source_file
   (class_definition
     name: (class_name)
-    (super_or_interface
+    (superclass
       (identifier))
     body: (declaration_body
       (init

@@ -39,11 +39,14 @@ class Shape<T> <: Pane {
 //                                                 ^ @operator
 //                                                    ^ @type
         this.area = k ?? 1.5
-//      ^ @variable.builtin
+//      ^ @keyword
 //           ^ @variable.member
 //                ^ @operator
 //                    ^ @operator
 //                       ^ @number.float
+        super.area = k
+//      ^ @keyword
+//            ^ @variable.member
         let msg = "pi=${k} end"
 //      ^ @keyword
 //          ^ @variable
@@ -63,9 +66,22 @@ class Shape<T> <: Pane {
 enum Color { Red | Green }
 //^ @keyword.type
 //   ^ @type
-//           ^ @constant
+//           ^ @enum_member
 //               ^ @punctuation.delimiter
-//                 ^ @constant
+//                 ^ @enum_member
+
+main() {
+    match (c) {
+        case Red(x) => x
+//           ^ @enum_member
+//               ^ @variable
+        case Color.Green => 1
+//                 ^ @enum_member
+    }
+    if (let Green(y) <- c) { y }
+//          ^ @enum_member
+//                ^ @variable
+}
 
 main() {
 //^ @function
@@ -97,6 +113,8 @@ let r = quote(1 + @PlusOne(x) * 2)
 //               ^ @markup.raw
 
 class Box {
+    Box(let z: Int64) {}
+//  ^ @constructor
     @Deprecated let y: Int64 = 0
 //                  ^ @variable.member
     const c = 1

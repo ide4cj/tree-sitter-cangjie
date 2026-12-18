@@ -394,6 +394,9 @@ const M = {
 
     foreign_declaration: ($) =>
       seq(
+        // The interop spellings carry modifiers before the keyword —
+        // `public foreign class JString` in the Java mirrors.
+        optional($.modifiers),
         TOKENS.FOREIGN,
         choice(
           field('body', $.declaration_body),
